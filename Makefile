@@ -1,4 +1,7 @@
-.PHONY: build release test lint fmt check tui-check conformance clean install release-patch release-minor release-major update-deps
+# The minimum supported Rust version, as a rustup toolchain name.
+MSRV = $(shell sed -n 's/^rust-version = "\([0-9]*\.[0-9]*\)"$$/\1.0/p' Cargo.toml)
+
+.PHONY: build release test lint fmt check msrv tui-check conformance clean install release-patch release-minor release-major update-deps
 
 build:
 	cargo build
@@ -17,6 +20,10 @@ fmt:
 	cargo fmt
 
 check: lint test
+
+# Check that the crate builds on the declared minimum supported Rust version.
+msrv:
+	cargo +$(MSRV) check --locked --all-targets
 
 # Drive the real terminal interface through a pyte screen (needs python on PATH).
 tui-check:
