@@ -33,17 +33,14 @@ jobs:
           toolchain: 1.100.1  # upd: github-releases rust-lang/rust
       - uses: taiki-e/install-action@2b545d4fd42fdd72ed2a44eab8fedd1850e8f731 # nextest
         with:
-          tool: nextest
+          tool: nextest@0.9.152
       - name: Run tests
         run: make test
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.x'
       - name: Exercise the real terminal interface
-        run: |
-          python -m pip install pyte
-          cargo build --locked
-          python scripts/check_tui.py
+        run: make tui-check
 
   all-checks-passed:
     name: All checks passed

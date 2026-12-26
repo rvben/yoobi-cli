@@ -1,4 +1,4 @@
-.PHONY: build release test lint fmt check conformance clean install release-patch release-minor release-major update-deps
+.PHONY: build release test lint fmt check tui-check conformance clean install release-patch release-minor release-major update-deps
 
 build:
 	cargo build
@@ -17,6 +17,12 @@ fmt:
 	cargo fmt
 
 check: lint test
+
+# Drive the real terminal interface through a pyte screen (needs python on PATH).
+tui-check:
+	python -m pip install pyte==0.8.2
+	cargo build --locked
+	python scripts/check_tui.py
 
 # Score the binary against The CLI Spec (clispec.dev). Requires `clispec`.
 conformance: release
